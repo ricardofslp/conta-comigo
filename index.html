@@ -231,7 +231,7 @@ body.on-home #lia{display:none}
   <div class="menu">
     <button class="card c-blue" data-go="numbers"><span class="big numfont">1 2 3</span><span class="lbl">Os números</span></button>
     <button class="card c-orange" data-go="count"><span class="big">🍎</span><span class="lbl">Conta comigo</span></button>
-    <button class="card c-green" data-go="more"><span class="big">⚖️</span><span class="lbl">Onde há mais?</span></button>
+    <button class="card c-green" data-go="more"><span class="big">⚖️</span><span class="lbl">Onde é que há mais?</span></button>
     <button class="card c-purple" data-go="memory"><span class="big">🃏</span><span class="lbl">Jogo da memória</span></button>
     <button class="card c-pink" data-go="train"><span class="big">🚂</span><span class="lbl">Comboio dos números</span></button>
     <button class="card c-teal" data-go="shop"><span class="big">🛒</span><span class="lbl">Loja da fruta</span></button>
@@ -274,7 +274,7 @@ body.on-home #lia{display:none}
   <div class="options" id="cOpts"></div>
 </section>
 
-<!-- PERGUNTAS (Onde há mais?) -->
+<!-- PERGUNTAS (Onde é que há mais?) -->
 <section id="quiz" class="screen">
   <div class="topbar">
     <button class="iconbtn" data-home aria-label="Início">🏠</button>
@@ -354,7 +354,7 @@ body.on-home #lia{display:none}
     <ul>
       <li><b>Os números</b>: explorar de 1 a 10. Toca-se num número para o ouvir e no 🔊 para contar os objetos um a um.</li>
       <li><b>Conta comigo</b>: tocar em cada objeto para o contar e depois escolher quantos são (até 5 · até 10). No cesto, pôr lá o número de frutas pedido (até 5 · até 10).</li>
-      <li><b>Onde há mais?</b>: comparar quantidades. Mais · Mais (parecidos) · Menos · O número maior ou mais pequeno.</li>
+      <li><b>Onde é que há mais?</b>: comparar quantidades. Mais · Mais (parecidos) · Menos · O número maior ou mais pequeno.</li>
       <li><b>Comboio dos números</b>: descobrir o número que falta. Até 10 · Falta em qualquer lado · Até 20 · Para trás (10, 9, 8…).</li>
       <li><b>Loja da fruta</b>: pagar o preço com moedas de 1 € · com moedas de 1 € e 2 € · quanto custam as duas frutas juntas (primeiras somas).</li>
       <li><b>Jogo da memória</b>: 3, 4 ou 6 pares de animais (a Lia diz o nome de cada um) e um nível em que se junta o número à quantidade.</li>
@@ -441,7 +441,7 @@ const SAY = {
   basketHelp: 'Toca nas frutas para as pores no cesto. Se puseres demais, toca no cesto para tirar.',
   pressDone: 'Quando acabares, toca no botão verde.',
   // onde há mais
-  whereMore: 'Onde há mais?', whereLess: 'Onde há menos?',
+  whereMore: 'Onde é que há mais?', whereLess: 'Onde há menos?',
   bigger: 'Qual é o número maior?', smaller: 'Qual é o número mais pequenino?',
   hereMore: 'Aqui há mais!', hereLess: 'Aqui há menos!',
   // memória
@@ -497,7 +497,7 @@ const LEVELS = {
     { label: 'Duas frutas', desc: 'Agora compramos duas frutas.', instr: 'Soma os dois preços e escolhe quanto custa tudo.', lo: 1, hi: 4, sum: true }
   ]
 };
-const ACTS = { numbers: 'Os números', count: 'Conta comigo', more: 'Onde há mais?', memory: 'Jogo da memória', train: 'Comboio dos números', shop: 'Loja da fruta' };
+const ACTS = { numbers: 'Os números', count: 'Conta comigo', more: 'Onde é que há mais?', memory: 'Jogo da memória', train: 'Comboio dos números', shop: 'Loja da fruta' };
 
 // todas as falas do jogo (para gerar o áudio gravado)
 function speakables() {
@@ -1007,7 +1007,7 @@ function nextCount() {
   renderCount(false);
 }
 
-/* ---------- 3. Onde há mais? (motor de perguntas) ---------- */
+/* ---------- 3. Onde é que há mais? (motor de perguntas) ---------- */
 let quiz = null;
 function startQuiz(cfg) {
   quiz = Object.assign({ i: 0, mistakes: 0, locked: false, streak: 0 }, cfg);
@@ -1075,7 +1075,7 @@ function openMore(level = mLevel) {
   mLevel = level; store.set('moreLevel', level);
   const pair = (lo, hi, dmin, dmax) => { let a, b; do { a = rnd(lo, hi); b = rnd(lo, hi); } while (Math.abs(a - b) < dmin || Math.abs(a - b) > dmax); return [a, b]; };
   startQuiz({
-    title: 'Onde há mais?', act: 'more', levels, level, onLevel: openMore,
+    title: 'Onde é que há mais?', act: 'more', levels, level, onLevel: openMore,
     intro: levelIntro(levels[level - 1], level, levels[level - 1].instr),
     again: () => openMore(level), next: level < levels.length ? () => openMore(level + 1) : null,
     make: () => roundOf(() => level === 1 ? pair(1, 6, 2, 5) : level === 2 ? pair(2, 10, 1, 2) : level === 3 ? pair(1, 10, 1, 9) : pair(1, 10, 1, 9)).map(([a, b]) => {
