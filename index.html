@@ -135,6 +135,7 @@ button{font-family:inherit;color:inherit;cursor:pointer}
 /* MEMÓRIA */
 .mgrid{display:grid;gap:clamp(8px,2vw,14px);width:100%;max-width:640px}
 .mcard{border:none;padding:0;background:none;aspect-ratio:3/4;perspective:800px}
+#mGrid.many .mcard{aspect-ratio:1}
 .mcard .in{position:relative;width:100%;height:100%;transition:transform .4s;transform-style:preserve-3d}
 .mcard.up .in,.mcard.ok .in{transform:rotateY(180deg)}
 .mcard .face{position:absolute;inset:0;border-radius:20px;display:grid;place-items:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:var(--shadow)}
@@ -483,7 +484,9 @@ const LEVELS = {
     { label: '3 pares', desc: 'Três pares de animais.', pairs: 3, cols: 3 },
     { label: '4 pares', desc: 'Quatro pares de animais.', pairs: 4, cols: 4 },
     { label: 'Número e quantidade', desc: 'Junta cada número à sua quantidade.', pairs: 4, cols: 4, nums: true },
-    { label: '6 pares', desc: 'Seis pares! Puxa pela memória.', pairs: 6, cols: 4 }
+    { label: '6 pares', desc: 'Seis pares! Puxa pela memória.', pairs: 6, cols: 4 },
+    { label: 'Números até 10', desc: 'Agora com números até dez.', pairs: 6, cols: 4, nums: true, max: 10 },
+    { label: '8 pares', desc: 'Oito pares! És um campeão da memória.', pairs: 8, cols: 4 }
   ],
   train: [
     { label: 'Até 10', desc: 'Os números até dez.', instr: 'Um vagão perdeu o seu número. Descobre qual é!', lo: 1, hi: 10, len: 4, gap: 'mid' },
@@ -1102,7 +1105,7 @@ function openMemory(level = memLevel) {
   let cards;
   if (cfg.nums) {
     const t = pick(THINGS);
-    cards = shuffle([1, 2, 3, 4, 5, 6]).slice(0, cfg.pairs).flatMap(n => [{ id: n, num: n }, { id: n, qty: n, e: t.e }]);
+    cards = shuffle(Array.from({ length: cfg.max || 6 }, (_, i) => i + 1)).slice(0, cfg.pairs).flatMap(n => [{ id: n, num: n }, { id: n, qty: n, e: t.e }]);
   } else {
     cards = shuffle(ANIMALS).slice(0, cfg.pairs).flatMap(([e, w]) => [{ id: e, e, w }, { id: e, e, w }]);
   }
@@ -1111,6 +1114,7 @@ function openMemory(level = memLevel) {
   const grid = $('#mGrid'); grid.innerHTML = '';
   grid.style.gridTemplateColumns = `repeat(${cfg.cols}, minmax(0,1fr))`;
   grid.style.maxWidth = cfg.cols === 3 ? '480px' : '640px';
+  grid.classList.toggle('many', cfg.pairs >= 8);
   cards.forEach(c => {
     const b = document.createElement('button');
     b.className = 'mcard';
